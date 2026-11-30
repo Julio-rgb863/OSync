@@ -80,6 +80,9 @@ model Cliente {
 
   equipamentos Equipamento[]
   ordens       OrdemDeServico[]
+  oportunidades Oportunidade[]
+  timeline      TimelineEvento[]
+  contratos     Contrato[]
 }
 
 model Equipamento {
@@ -341,4 +344,69 @@ model ItemPedidoCompra {
   valorTotal    Float    @default(0)
 
   pedido PedidoCompra @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+}
+
+
+// ==========================================
+// ENTERPRISE ERP MODULES: COMERCIAL & CRM
+// ==========================================
+
+model Lead {
+  id             String   @id @default(cuid())
+  nome           String
+  empresa        String?
+  email          String?
+  telefone       String?
+  origem         String   @default("SITE") // SITE | INDICACAO | WHATSAPP | CAMPANHA | OUTRO
+  status         String   @default("NOVO") // NOVO | CONTATADO | QUALIFICADO | PERDIDO | CONVERTIDO
+  valorEstimado  Float    @default(0)
+  observacoes    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  oportunidades  Oportunidade[]
+}
+
+model Oportunidade {
+  id                  String    @id @default(cuid())
+  titulo              String
+  clienteId           String?
+  leadId              String?
+  estagio             String    @default("PROSPECCAO") // PROSPECCAO | QUALIFICACAO | PROPOSTA | NEGOCIACAO | GANHO | PERDIDO
+  valor               Float     @default(0)
+  probabilidade       Int       @default(50)
+  previsaoFechamento  DateTime?
+  motivoPerda         String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  cliente Cliente? @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+  lead    Lead?    @relation(fields: [leadId], references: [id], onDelete: SetNull)
+}
+
+model TimelineEvento {
+  id          String   @id @default(cuid())
+  clienteId   String
+  tipo        String   // LIGACAO | REUNIAO | ORCAMENTO | VENDA | PAGAMENTO | SUPORTE | RENOVACAO | NOTA
+  titulo      String
+  descricao   String?
+  createdAt   DateTime @default(now())
+
+  cliente Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+}
+
+model Contrato {
+  id          String    @id @default(cuid())
+  numero      String    @unique
+  clienteId   String
+  titulo      String
+  valorMensal Float     @default(0)
+  dataInicio  DateTime
+  dataFim     DateTime?
+  status      String    @default("ATIVO") // ATIVO | RENOVADO | CANCELADO | SUSPENSO
+  observacoes String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  cliente Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
 }

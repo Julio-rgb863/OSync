@@ -496,6 +496,81 @@
           }
         }
       ]
+    },
+    {
+      "name": "9. Comercial & CRM (Funil de Vendas)",
+      "item": [
+        {
+          "name": "Listar Oportunidades & Métricas do Funil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/crm/oportunidades",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crm", "oportunidades"]
+            }
+          }
+        },
+        {
+          "name": "Criar Nova Oportunidade no Funil",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Contrato Anual - Manutenção Corporativa\",\n  \"valor\": 18000.00,\n  \"estagio\": \"PROSPECCAO\",\n  \"probabilidade\": 50,\n  \"previsaoFechamento\": \"2026-12-20T00:00:00.000Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/crm/oportunidades",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crm", "oportunidades"]
+            }
+          }
+        },
+        {
+          "name": "Avançar Estágio no Kanban",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estagio\": \"NEGOCIACAO\",\n  \"probabilidade\": 80\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/crm/oportunidades/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crm", "oportunidades", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "oportunidade_id_aqui",
+                  "description": "ID da Oportunidade"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Excluir Oportunidade",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/crm/oportunidades/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "crm", "oportunidades", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "oportunidade_id_aqui",
+                  "description": "ID da Oportunidade a excluir"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

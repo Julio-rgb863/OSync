@@ -8,7 +8,7 @@ import { cn, ROLE_LABELS } from '@/lib/utils'
 import {
   LayoutDashboard, Users, Monitor, FileText,
   Package, UserCog, Settings, ChevronLeft, ChevronRight,
-  LogOut, Shield, DollarSign, Truck,
+  LogOut, Shield, DollarSign, Truck, TrendingUp,
 } from 'lucide-react'
 import { signOut } from 'next-auth/react'
 import { Logo } from '@/components/shared/logo'
@@ -45,7 +45,8 @@ const navSections: NavSection[] = [
   {
     heading: 'Comercial & CRM',
     items: [
-      { title: 'Clientes', href: '/clientes', icon: Users, roles: ['ADMIN', 'TECNICO', 'ATENDENTE'], shortcut: '⌘5' },
+      { title: 'Funil de Vendas', href: '/crm', icon: TrendingUp, roles: ['ADMIN', 'TECNICO', 'ATENDENTE'], shortcut: '⌘5' },
+      { title: 'Clientes', href: '/clientes', icon: Users, roles: ['ADMIN', 'TECNICO', 'ATENDENTE'], shortcut: '⌘6' },
     ],
   },
   {
