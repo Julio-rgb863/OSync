@@ -167,6 +167,8 @@ model Peca {
   nome          String
   descricao     String?
   codigo        String?  @unique
+  categoria     String   @default("GERAL")
+  curvaABC      String   @default("B") // A | B | C
   quantidade    Int      @default(0)
   estoqueMinimo Int      @default(1)
   precoCompra   Float    @default(0)
@@ -177,7 +179,9 @@ model Peca {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  ordens PecaOS[]
+  ordens        PecaOS[]
+  lotes         LoteEstoque[]
+  movimentacoes MovimentacaoEstoque[]
 }
 
 model PecaOS {
@@ -467,4 +471,61 @@ model EtapaAprovacao {
   createdAt       DateTime  @default(now())
 
   aprovacao Aprovacao @relation(fields: [aprovacaoId], references: [id], onDelete: Cascade)
+}
+
+// ==========================================
+// ENTERPRISE ERP MODULES: ESTOQUE MULTI-DEPÓSITO & LOTES
+// ==========================================
+
+model Deposito {
+  id          String   @id @default(cuid())
+  nome        String
+  codigo      String   @unique
+  endereco    String?
+  cidade      String?
+  responsavel String?
+  principal   Boolean  @default(false)
+  ativo       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lotes                LoteEstoque[]
+  movimentacoesOrigem  MovimentacaoEstoque[] @relation("OrigemDeposito")
+  movimentacoesDestino MovimentacaoEstoque[] @relation("DestinoDeposito")
+}
+
+model LoteEstoque {
+  id             String    @id @default(cuid())
+  pecaId         String
+  depositoId     String
+  codigoLote     String
+  quantidade     Int       @default(0)
+  custoUnitario  Float     @default(0)
+  dataFabricacao DateTime?
+  dataValidade   DateTime?
+  status         String    @default("ATIVO") // ATIVO | VENCIDO | ESGOTADO | BLOQUEADO
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  peca     Peca     @relation(fields: [pecaId], references: [id], onDelete: Cascade)
+  deposito Deposito @relation(fields: [depositoId], references: [id], onDelete: Cascade)
+}
+
+model MovimentacaoEstoque {
+  id                String   @id @default(cuid())
+  pecaId            String
+  loteId            String?
+  tipo              String   // ENTRADA | SAIDA | TRANSFERENCIA | AJUSTE
+  quantidade        Int
+  depositoOrigemId  String?
+  depositoDestinoId String?
+  motivo            String?
+  documento         String?
+  usuarioId         String?
+  usuarioNome       String?
+  createdAt         DateTime @default(now())
+
+  peca            Peca      @relation(fields: [pecaId], references: [id], onDelete: Cascade)
+  depositoOrigem  Deposito? @relation("OrigemDeposito", fields: [depositoOrigemId], references: [id], onDelete: SetNull)
+  depositoDestino Deposito? @relation("DestinoDeposito", fields: [depositoDestinoId], references: [id], onDelete: SetNull)
 }

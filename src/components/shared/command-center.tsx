@@ -7,7 +7,7 @@ import {
   Search, Sparkles, LayoutDashboard, FileText, DollarSign,
   Truck, Package, Users, Monitor, UserCog, Settings,
   PlusCircle, ArrowRight, CornerDownLeft, Command,
-  TrendingUp, AlertCircle, CheckCircle2, Loader2, CheckSquare,
+  TrendingUp, AlertCircle, CheckCircle2, Loader2, CheckSquare, Warehouse,
 } from 'lucide-react'
 import { useCommandCenter } from '@/components/providers/command-center-provider'
 
@@ -120,6 +120,15 @@ export function CommandCenter() {
       icon: CheckSquare,
       action: () => navigateTo('/aprovacoes'),
       keywords: ['aprovar', 'aprovacoes', 'workflow', 'alcada', 'ferias', 'contrato'],
+    },
+    {
+      id: 'nav-estoque',
+      title: 'Estoque Multi-depósito & Lotes',
+      subtitle: 'Almoxarifados, validade, transferências e Curva ABC',
+      category: 'Módulos & Telas',
+      icon: Warehouse,
+      action: () => navigateTo('/estoque'),
+      keywords: ['deposito', 'almoxarifado', 'lote', 'validade', 'curva abc', 'transferencia'],
     },
     {
       id: 'nav-ordens',
