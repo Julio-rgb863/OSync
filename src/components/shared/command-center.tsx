@@ -7,7 +7,7 @@ import {
   Search, Sparkles, LayoutDashboard, FileText, DollarSign,
   Truck, Package, Users, Monitor, UserCog, Settings,
   PlusCircle, ArrowRight, CornerDownLeft, Command,
-  TrendingUp, AlertCircle, CheckCircle2, Loader2,
+  TrendingUp, AlertCircle, CheckCircle2, Loader2, CheckSquare,
 } from 'lucide-react'
 import { useCommandCenter } from '@/components/providers/command-center-provider'
 
@@ -111,6 +111,15 @@ export function CommandCenter() {
       icon: DollarSign,
       action: () => navigateTo('/financeiro'),
       keywords: ['caixa', 'banco', 'dre', 'faturamento', 'dinheiro'],
+    },
+    {
+      id: 'nav-aprovacoes',
+      title: 'Motor de Aprovações (Workflow)',
+      subtitle: 'Compras, pagamentos, férias e contratos pendentes com IA',
+      category: 'Módulos & Telas',
+      icon: CheckSquare,
+      action: () => navigateTo('/aprovacoes'),
+      keywords: ['aprovar', 'aprovacoes', 'workflow', 'alcada', 'ferias', 'contrato'],
     },
     {
       id: 'nav-ordens',

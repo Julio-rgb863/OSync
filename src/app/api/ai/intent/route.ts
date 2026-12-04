@@ -24,6 +24,7 @@ export async function POST(req: Request) {
     titulos,
     ordensAbertas,
     totalOrdens,
+    aprovacoesPendentes,
   ] = await Promise.all([
     prisma.cliente.count({ where: { ativo: true } }),
     prisma.fornecedor.count({ where: { ativo: true } }),
@@ -36,6 +37,10 @@ export async function POST(req: Request) {
       where: { status: { in: ['ABERTA', 'EM_ANDAMENTO', 'AGUARDANDO_PECA'] } },
     }),
     prisma.ordemDeServico.count(),
+    prisma.aprovacao.findMany({
+      where: { status: { in: ['PENDENTE', 'EM_ANALISE'] } },
+      select: { valor: true, scoreRiscoIA: true },
+    }),
   ])
 
   // Cálculos financeiros
@@ -177,6 +182,25 @@ export async function POST(req: Request) {
       actionLabel: 'Abrir Carteira de Clientes',
       metrics: [
         { label: 'Clientes Ativos', value: String(totalClientes), positive: true },
+      ],
+    })
+  }
+
+  // 7.5. Aprovações / Workflow / Alçadas
+  if (q.includes('aprov') || q.includes('workflow') || q.includes('alçad') || q.includes('pendên') || q.includes('penden')) {
+    const valorTotalPendente = aprovacoesPendentes.reduce((acc, a) => acc + a.valor, 0)
+    return NextResponse.json({
+      intent: 'APPROVALS_INSIGHT',
+      headline: 'Motor de Aprovações & Workflow',
+      summary:
+        aprovacoesPendentes.length > 0
+          ? `Existem ${aprovacoesPendentes.length} solicitações aguardando decisão, totalizando ${formatCurrency(valorTotalPendente)} em análise.`
+          : 'Não há solicitações de aprovação pendentes no momento. Tudo em dia.',
+      actionUrl: '/aprovacoes',
+      actionLabel: 'Abrir Motor de Aprovações',
+      metrics: [
+        { label: 'Pendentes', value: String(aprovacoesPendentes.length), positive: aprovacoesPendentes.length === 0 },
+        { label: 'Valor em Análise', value: formatCurrency(valorTotalPendente), positive: true },
       ],
     })
   }

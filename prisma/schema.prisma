@@ -410,3 +410,61 @@ model Contrato {
 
   cliente Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
 }
+
+// ==========================================
+// ENTERPRISE ERP MODULES: MOTOR DE APROVAÇÕES (WORKFLOW)
+// ==========================================
+
+model RegraAprovacao {
+  id                String   @id @default(cuid())
+  nome              String
+  tipo              String   // COMPRA | PAGAMENTO | FERIAS | CONTRATO
+  valorMinimo       Float    @default(0)
+  valorMaximo       Float?
+  roleAprovador     String   @default("ADMIN") // ADMIN | TECNICO
+  etapasNecessarias Int      @default(1)
+  ativo             Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Aprovacao {
+  id               String    @id @default(cuid())
+  titulo           String
+  descricao        String?
+  tipo             String    // COMPRA | PAGAMENTO | FERIAS | CONTRATO
+  entidadeId       String?   // ID opcional do PedidoCompra, TituloFinanceiro ou Contrato
+  valor            Float     @default(0)
+  status           String    @default("PENDENTE") // PENDENTE | APROVADO | REJEITADO | EM_ANALISE
+  prioridade       String    @default("MEDIA") // BAIXA | MEDIA | ALTA | CRITICA
+  solicitanteId    String?
+  solicitanteNome  String?
+  aprovadorId      String?
+  aprovadorNome    String?
+  recomendacaoIA   String?   // Parecer automático gerado pela IA Analítica
+  scoreRiscoIA     Int       @default(15) // 0 (seguro) a 100 (alto risco)
+  etapaAtual       Int       @default(1)
+  totalEtapas      Int       @default(1)
+  justificativa    String?
+  dataDecisao      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  etapas EtapaAprovacao[]
+}
+
+model EtapaAprovacao {
+  id              String    @id @default(cuid())
+  aprovacaoId     String
+  ordem           Int       @default(1)
+  nome            String
+  roleResponsavel String    @default("ADMIN")
+  status          String    @default("PENDENTE") // PENDENTE | APROVADO | REJEITADO
+  decisorId       String?
+  decisorNome     String?
+  comentario      String?
+  decididoEm      DateTime?
+  createdAt       DateTime  @default(now())
+
+  aprovacao Aprovacao @relation(fields: [aprovacaoId], references: [id], onDelete: Cascade)
+}

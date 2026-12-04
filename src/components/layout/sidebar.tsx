@@ -8,7 +8,7 @@ import { cn, ROLE_LABELS } from '@/lib/utils'
 import {
   LayoutDashboard, Users, Monitor, FileText,
   Package, UserCog, Settings, ChevronLeft, ChevronRight,
-  LogOut, Shield, DollarSign, Truck, TrendingUp,
+  LogOut, Shield, DollarSign, Truck, TrendingUp, CheckSquare,
 } from 'lucide-react'
 import { signOut } from 'next-auth/react'
 import { Logo } from '@/components/shared/logo'
@@ -53,6 +53,7 @@ const navSections: NavSection[] = [
     heading: 'Controladoria & Finanças',
     items: [
       { title: 'Financeiro', href: '/financeiro', icon: DollarSign, roles: ['ADMIN', 'TECNICO'], shortcut: '⌘6' },
+      { title: 'Aprovações', href: '/aprovacoes', icon: CheckSquare, roles: ['ADMIN', 'TECNICO', 'ATENDENTE'] },
     ],
   },
   {
