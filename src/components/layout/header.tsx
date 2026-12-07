@@ -1,6 +1,6 @@
 'use client'
 
-import { useTheme } from 'next-themes'
+import { useTheme } from '@/components/providers/theme-provider'
 import { Sun, Moon, Bell, Search, Sparkles } from 'lucide-react'
 import { useCommandCenter } from '@/components/providers/command-center-provider'
 
