@@ -1,110 +1,73 @@
-#  OSync — Sistema de Gestão de Ordens de Serviço (OS)
+# OSync ERP
 
-> Uma plataforma moderna, robusta e intuitiva para gerenciamento completo de Ordens de Serviço, Clientes, Equipamentos e Estoque de Peças!
-
-##  Principais Funcionalidades
-
--  **Autenticação & Controle de Acesso (RBAC):**
-  - Perfis de **Administrador**, **Técnico** e **Atendente** com rotas e permissões protegidas.
--  **Gestão de Ordens de Serviço:**
-  - Fluxo de status com stepper interativo: `Aberta` → `Em andamento` → `Aguardando peça` → `Concluída` → `Entregue` → `Cancelada`.
-  - Níveis de prioridade (`Baixa`, `Média`, `Alta`, `Urgente`).
-  - Laudo técnico e financeiro (serviços + peças).
--  **Cadastro de Clientes & Equipamentos:**
-  - Histórico de serviços por cliente e equipamento vinculado.
--  **Controle de Peças & Estoque:**
-  - Gestão de quantidade em estoque com alerta visual automático de estoque baixo.
--  **Dashboard com Métricas em Tempo Real:**
-  - Gráficos de evolução mensal de OS, faturamento e distribuição por status.
--  **Geração de Relatório / PDF:**
-  - Visualização formatada para impressão e download de OS com campo para assinaturas.
--  **UI Moderna & Temas:**
-  - Dark mode por padrão com background escuro (#0A0A0F), tema claro alternável, glassmorphism e animações com Framer Motion.
+Plataforma de gestão empresarial desktop-first construída com Next.js, TypeScript e Prisma. Integra operações, finanças, estoque multi-depósito, CRM, aprovações e inteligência analítica em uma única base de dados.
 
 ---
 
-##  Tecnologias Utilizadas
+## Módulos
 
-- **Framework:** [Next.js](https://nextjs.org/) (App Router, Server Components & Server Actions)
-- **Linguagem:** [TypeScript](https://www.typescriptlang.org/)
-- **Estilização:** [Tailwind CSS](https://tailwindcss.com/)
-- **Componentes & Ícones:** [Radix UI](https://www.radix-ui.com/) & [Lucide React](https://lucide.dev/)
-- **Animações:** [Framer Motion](https://www.framer.com/motion/)
-- **Banco de Dados & ORM:** SQLite (desenvolvimento ágil) & [Prisma ORM](https://www.prisma.io/)
-- **Autenticação:** [NextAuth.js v5](https://authjs.dev/)
-- **Gráficos:** [Recharts](https://recharts.org/)
-- **Validação:** [Zod](https://zod.dev/) & [React Hook Form](https://react-hook-form.com/)
-
----
-
-## 🗄️ Arquitetura e Modelagem do Banco de Dados
-
-Consulte a documentação completa com diagrama ERD, dicionário de dados e regras de negócio em:  
-👉 [docs/DATABASE.md](docs/DATABASE.md)
-
----
-
-## 🚀 Como Executar o Projeto Localmente
-
-### Pré-requisitos
-- Node.js 18+ instalado
-- npm ou pnpm
-
-### Passo a Passo
-
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/Julio-rgb863/OSync.git
-   cd OSync
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   npm install --legacy-peer-deps
-   ```
-
-3. **Configure as variáveis de ambiente:**
-   Copie o arquivo `.env.example` para `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-
-4. **Prepare o banco de dados e dados iniciais:**
-   ```bash
-   npm run db:push
-   npm run db:seed
-   ```
-
-5. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-   Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
-
----
-
-## 🛠️ Comandos Úteis do Banco de Dados
-
-| Comando | Descrição |
+| Módulo | Capacidades principais |
 |---|---|
-| `npm run db:studio` | Abre a interface visual web do Prisma no navegador (`http://localhost:5555`) |
-| `npm run db:push` | Aplica alterações do `prisma/schema.prisma` no banco |
-| `npm run db:seed` | Popula o banco com clientes, equipamentos, OS e peças de teste |
-| `npm run db:reset` | Zera o banco e executa o seed novamente |
-| `npm run db:generate` | Regera os tipos TypeScript do Prisma Client |
+| **Dashboard & BI** | Indicadores financeiros e operacionais em tempo real, diagnósticos automáticos e feed de auditoria. |
+| **Ordens de Serviço** | Ciclo completo de OS, laudo técnico, comentários, geração de PDF com assinatura e sincronização bidirecional com monday.com. |
+| **Financeiro** | Contas a pagar e receber, DRE, liquidação em um clique e cálculo de saldo realizado vs. projetado. |
+| **Estoque & Lotes** | Múltiplos depósitos, rastreabilidade por lote e validade, transferências entre unidades e Curva ABC. |
+| **CRM & Vendas** | Funil Kanban em cinco estágios, valor ponderado de pipeline, taxa de conversão e timeline do cliente. |
+| **Motor de Aprovações** | Workflow multi-etapas por alçada para compras, pagamentos, férias e contratos com score de risco por IA. |
+| **Fornecedores** | Cadastro homologado com avaliação de SLA, lead time e condições comerciais. |
+| **Command Center & IA** | Paleta de comandos (`Ctrl+K`) e AI Copilot (`Ctrl+J`) com consultas em linguagem natural direto no banco. |
+| **Governança (RBAC)** | Perfis `ADMIN`, `TECNICO` e `ATENDENTE` com permissões por módulo e trilha de auditoria (`AuditLog`). |
 
 ---
 
-## 🔑 Credenciais de Demonstração
+## Stack
 
-| Perfil | Email | Senha |
+- **Aplicação:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Estilização:** Tailwind CSS v4, Radix UI, Framer Motion, Recharts
+- **Dados & Auth:** Prisma ORM, SQLite, NextAuth v5 (JWT), Zod
+- **Integrações & Infra:** monday.com GraphQL API, Docker
+
+---
+
+## Início rápido
+
+```bash
+git clone https://github.com/Julio-rgb863/OSync.git
+cd OSync
+npm install --legacy-peer-deps
+cp .env.example .env
+npm run db:push
+npm run db:seed
+npm run dev
+```
+
+Acesse `http://localhost:3000`.
+
+### Comandos do banco
+
+- `npm run db:push` — sincroniza o schema Prisma com o banco local
+- `npm run db:seed` — popula dados iniciais de demonstração
+- `npm run db:studio` — abre o Prisma Studio no navegador
+- `npm run db:reset` — recria o banco e executa o seed
+
+---
+
+## Acesso de demonstração
+
+| Perfil | E-mail | Senha |
 |---|---|---|
-| **Administrador** | `admin@osync.com` | `admin123` |
-| **Técnico** | `tecnico@osync.com` | `tech123` |
-| **Atendente** | `atendente@osync.com` | `atend123` |
+| Administrador | `admin@osync.com` | `admin123` |
+| Técnico | `tecnico@osync.com` | `tech123` |
+| Atendente | `atendente@osync.com` | `atend123` |
 
 ---
 
-## 📄 Licença
+## Documentação
 
-Distribuído sob a licença MIT. Sinta-se livre para usar e adaptar para seus estudos e portfólio!
+- Modelagem de dados e diagrama ERD: [docs/DATABASE.md](docs/DATABASE.md)
+
+---
+
+## Licença
+
+[MIT](LICENSE)
